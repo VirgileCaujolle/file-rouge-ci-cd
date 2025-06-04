@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Environnement virtuel
+venv/
+
+# Base de données
+users.db
+
+# Node.js (frontend)
+frontend/node_modules/
+
+# Logs et fichiers temporaires (optionnel)
+*.log
+*.tmp
+.DS_Store
