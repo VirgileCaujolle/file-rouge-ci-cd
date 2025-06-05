@@ -1,142 +1,144 @@
-Projet User Management
-Application minimaliste de gestion d'utilisateurs avec formulaire d'inscription et recherche.
+🧾 Projet User Management
+Application minimaliste de gestion d’utilisateurs avec formulaire d’inscription et recherche.
 
-Stack technique
-Backend: Python FastAPI + SQLite
+⚙️ Stack technique
+Backend : FastAPI (Python) + SQLite
 
-Frontend: React + Tailwind CSS
+Frontend : React + Tailwind CSS
 
-Installation
-Backend (FastAPI)
-Créer un environnement virtuel :
+🧩 Installation locale (sans Docker)
+🔁 Prérequis
+Python 3.10+
 
-cmd
+Node.js 18+
+
+pip & venv
+
+🔧 Backend (FastAPI)
+1. Créer l’environnement virtuel
+bash
 Copier
 Modifier
 python -m venv venv
+# Windows :
 venv\Scripts\activate
-Installer les dépendances :
-
-cmd
+# macOS/Linux :
+source venv/bin/activate
+2. Installer les dépendances
+bash
 Copier
 Modifier
-pip install -r requirements.txt
-Lancer le serveur :
-
-c
+pip install -r backend/requirements.txt
+3. Lancer le serveur FastAPI
+bash
 Copier
 Modifier
-python main.py
-Ou si erreur : uvicorn main:app --reload
+uvicorn backend.main:app --reload
+API : http://localhost:8000
 
-L'API sera disponible sur http://localhost:8000
-Documentation interactive : http://localhost:8000/docs
+Docs Swagger : http://localhost:8000/docs
 
-Frontend (React)
-Installer Node.js (version 18+ recommandée)
+Frontend intégré (si buildé) : http://localhost:8000
 
-Créer l'application React :
-
-cmd
+🎨 Frontend (React)
+1. Installer les dépendances
+bash
 Copier
 Modifier
-npx create-react-app frontend
-cd frontend
-Option A - Tailwind avec CDN (recommandé) :
-
-Ajouter dans public/index.html avant </head> :
+cd front
+npm install
+2. (Option A) Tailwind via CDN (simple)
+Dans public/index.html, ajouter avant </head> :
 
 html
 Copier
 Modifier
 <script src="https://cdn.tailwindcss.com"></script>
-Option B - Tailwind local :
-
-cmd
-Copier
-Modifier
-npm install -D tailwindcss@3.3.0 postcss autoprefixer
-Créer manuellement tailwind.config.js et postcss.config.js (fichiers fournis)
-
-Ajouter les directives Tailwind à src/index.css
-
-Remplacer le contenu de src/App.js par le code fourni
-
-Lancer l'application :
-
-cmd
-Copier
-Modifier
-npm start
-L'application sera disponible sur http://localhost:3000
-
-Lancement du backend et frontend
-Pour lancer l'application complète en local :
-
-Dans un premier terminal :
-
-cmd
-Copier
-Modifier
-cd projet
-venv\Scripts\activate
-uvicorn main:app --reload
-Dans un deuxième terminal :
-
-cmd
-Copier
-Modifier
-cd projet/frontend
-npm start
-Accès :
-
-Backend (API) : http://localhost:8000
-
-Frontend (UI) : http://localhost:3000
-
-Lancement des tests
-Backend
-Si tu as des tests (par exemple dans un fichier test_main.py) et pytest dans tes dépendances :
-
-cmd
-Copier
-Modifier
-pytest
-Frontend
-Si tu utilises Create React App (CRA), tu peux lancer les tests avec :
-
-cmd
-Copier
-Modifier
-npm test
-Cela ouvre l'interface interactive de tests (Jest).
-
-Dépannage Windows
-Erreur tailwindcss : Utilisez l'Option A (CDN) ou créez les fichiers manuellement
-
-ERR_EMPTY_RESPONSE : Utilisez uvicorn main:app --reload au lieu de python main.py
-
-Port occupé : Changez le port avec --port 8001
-
-Fonctionnalités
-Inscription : Création d'utilisateur avec nom, prénom, email (obligatoire) et téléphone (optionnel)
-
-Recherche : Recherche par nom, prénom ou email
-
-Validation : Email unique, validation côté serveur
-
-Interface responsive avec Tailwind CSS
-
-Structure des fichiers
+3. (Option B) Tailwind local (personnalisable)
 bash
 Copier
 Modifier
+npm install -D tailwindcss postcss autoprefixer
+npx tailwindcss init -p
+Dans tailwind.config.js :
+
+js
+Copier
+Modifier
+content: ["./src/**/*.{js,jsx,ts,tsx}"],
+Dans src/index.css :
+
+css
+Copier
+Modifier
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+4. Lancer le frontend en mode dev
+bash
+Copier
+Modifier
+npm start
+Interface : http://localhost:3000
+
+🧱 Build du frontend pour intégration backend
+bash
+Copier
+Modifier
+npm run build
+cp -r build/* ../backend/static/
+Ensuite, accède à l’interface via : http://localhost:8000
+
+🐳 Lancement avec Docker (alternatif)
+1. Construire et lancer
+bash
+Copier
+Modifier
+docker-compose up --build
+2. Accès
+Interface : http://localhost:8000
+
+Docs API : http://localhost:8000/docs
+
+🧪 Tests
+Backend (avec pytest)
+bash
+Copier
+Modifier
+cd backend
+pytest
+Frontend (CRA)
+bash
+Copier
+Modifier
+cd front
+npm test
+Pour éviter l’interface interactive :
+
+bash
+Copier
+Modifier
+CI=true npm test -- --watchAll=false
+🗂️ Structure des fichiers
+csharp
+Copier
+Modifier
 projet/
-├── main.py              # Backend FastAPI
-├── requirements.txt     # Dépendances Python
-├── users.db             # Base SQLite (créée automatiquement)
-├── test_main.py         # (optionnel) Tests backend
-└── frontend/
-    ├── package.json     # Configuration React
-    └── src/
-        └── App.js       # Application React
+├── backend/
+│   ├── main.py               # FastAPI app
+│   ├── requirements.txt      # Dépendances
+│   ├── test_main.py          # Tests backend
+│   └── static/               # Build React
+│       └── index.html
+├── front/
+│   ├── package.json
+│   └── src/
+│       └── App.js
+├── docker-compose.yml
+└── Dockerfile
+🧯 Dépannage
+Problème	Solution
+ERR_EMPTY_RESPONSE	Utilise uvicorn backend.main:app --reload
+port déjà utilisé	Changer le port avec --port 8001
+ModuleNotFoundError	Active bien ton environnement virtuel
+Frontend vide sur /	As-tu bien buildé et copié le front ?

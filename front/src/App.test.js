@@ -15,7 +15,7 @@ describe('Formulaire d\'inscription', () => {
   test('champ "Prénom" présent', () => {
     const prenomInput = screen.getAllByPlaceholderText(/prénom/i)[0];
     expect(prenomInput).toBeInTheDocument();
-  });
+  }); 
 
   test('champ "Email" présent', () => {
     const emailInput = screen.getByPlaceholderText(/email@exemple\.com/i);
