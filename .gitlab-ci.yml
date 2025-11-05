@@ -1,0 +1,40 @@
+stages:
+  - test
+  - lint
+
+backend-test:
+  stage: test
+  image: python:3.11
+  before_script:
+    - cd backend
+    - pip install -r requirements-dev.txt
+  script:
+    - pytest test_main.py -v
+
+frontend-test:
+  stage: test
+  image: node:18
+  before_script:
+    - cd front
+    - npm ci
+  script:
+    - npm test -- --watchAll=false --passWithNoTests
+
+backend-lint:
+  stage: lint
+  image: python:3.11
+  before_script:
+    - cd backend
+    - pip install flake8
+  script:
+    - flake8 main.py test_main.py --max-line-length=120 --ignore=E302,E501,W503,W293,F841,W292
+
+frontend-lint:
+  stage: lint
+  image: node:18
+  before_script:
+    - cd front
+    - npm ci
+  script:
+    - npm run build
+

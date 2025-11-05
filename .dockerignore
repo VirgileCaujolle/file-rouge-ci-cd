@@ -1,0 +1,13 @@
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache
+venv
+.git
+.gitignore
+*.md
+node_modules
+build
+.env
+
